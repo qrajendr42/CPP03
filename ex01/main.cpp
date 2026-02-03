@@ -1,29 +1,27 @@
 #include "ClapTrap.hpp"
+#include "ScavTrap.hpp"
 
 int main()
 {
-	ClapTrap a("RobotA");
-	ClapTrap b("RobotB");
+    std::cout << "----- Creating ClapTrap -----" << std::endl;
+    ClapTrap clap("Clappy");
 
-	std::cout << std::endl;
+    std::cout << "\n----- Creating ScavTrap -----" << std::endl;
+    ScavTrap scav("Scavvy");
 
-	a.attack("RobotB");
-	b.takeDamage(0);
+    std::cout << "\n----- Testing attack() -----" << std::endl;
+    clap.attack("target1");
+    scav.attack("target2");
 
-	std::cout << std::endl;
+    std::cout << "\n----- Testing takeDamage() -----" << std::endl;
+    scav.takeDamage(30);
 
-	b.beRepaired(5);
+    std::cout << "\n----- Testing beRepaired() -----" << std::endl;
+    scav.beRepaired(20);
 
-	std::cout << std::endl;
+    std::cout << "\n----- Testing ScavTrap special ability -----" << std::endl;
+    scav.guardGate();
 
-	for (int i = 1; i < 10; ++i)
-		a.attack("RobotB");
-
-	std::cout << std::endl;
-
-	a.beRepaired(3);
-
-	std::cout << std::endl;
-
-	return (0);
+    std::cout << "\n----- End of main, destructors will be called -----" << std::endl;
+    return 0;
 }

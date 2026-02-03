@@ -56,7 +56,7 @@ void ClapTrap::attack(const std::string &target)
 
 void ClapTrap::takeDamage(unsigned int amount)
 {
-    _hitPoints -=amount;
+    _hitPoints = _hitPoints - amount;
     if (_hitPoints <= 0)
     {
         _hitPoints = 0;
